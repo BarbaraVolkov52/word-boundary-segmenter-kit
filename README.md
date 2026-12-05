@@ -57,3 +57,10 @@ non-word run and never splits a word run.
 - `isWord(codePoint)` — returns `true` when a single code point is a word
   character under the rules above.
 - `DEFAULT_OPTIONS` — a frozen object with `keepWhitespace: false`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
